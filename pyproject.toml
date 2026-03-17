@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "promptpulse"
+version = "0.1.0"
+description = "Analyze, score and improve your prompts before sending them to any LLM"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "domi-stack", url = "https://github.com/domi-stack" }]
+keywords = ["llm", "prompt", "ai", "cli", "prompt-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "black",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+promptpulse = "promptpulse.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/domi-stack/promptpulse"
+Repository = "https://github.com/domi-stack/promptpulse"
+Issues = "https://github.com/domi-stack/promptpulse/issues"
+
+[tool.black]
+line-length = 88
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 88
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
